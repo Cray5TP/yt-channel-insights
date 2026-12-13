@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:52px 64px}
+h2{font:700 38px/1.1 Inter;letter-spacing:-.025em;margin:14px 0 8px}
+.lead{font:400 18px Inter;color:var(--text-secondary)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.panel{padding:20px 22px 16px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ph b{font:700 18px 'JetBrains Mono'} .ph span{font:500 13px 'JetBrains Mono';color:var(--text-secondary)}
+.chart{position:relative;height:300px;margin-top:8px}
+.chart svg{width:100%;height:100%}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tile{font:500 13px/1.4 Inter;color:var(--text-secondary)} .tile b{display:block;font:700 26px 'JetBrains Mono';color:var(--text-primary);letter-spacing:-.03em}
+.legend{display:flex;gap:22px;margin-top:16px;font:500 13px 'JetBrains Mono';color:var(--text-secondary)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · 2 public channels · latest 30 videos each · no API key</div>
+<h2>Each bar is a video, as a multiple of its channel's median</h2>
+<div class="lead">Sorted high to low. The dashed line is the median (1x); verdict thresholds are 1.5x, 2x and 5x.</div>
+<div class="cols" id="cols"></div>
+<div class="legend"><span><i style="background:var(--sonnet)"></i>breakout 5x+</span><span><i style="background:var(--fable)"></i>strong 2-5x</span><span><i style="background:var(--haiku)"></i>mild 1.5-2x</span><span><i style="background:#3a3a3a"></i>below 1.5x</span></div>
+</div>
+<script>
+const names={science:"science channel",programming:"programming-education channel"};
+const f=x=>(x/1e6).toFixed(1)+"M";
+for(const k of ["science","programming"]){
+  const c=D.channels[k],rows=c.table_rows,max=Math.max(...rows.map(r=>r.x_median),5.2);
+  const W=560,H=300,bw=W/rows.length;
+  const y=v=>H-24-(H-34)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  for(const t of [1,2,5]) s+=`<line x1="0" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="${t==1?'#9c9c9c':'#2c2c2c'}" stroke-dasharray="${t==1?'5 4':'2 4'}"/><text x="${W-2}" y="${y(t)-4}" text-anchor="end" fill="#6f6f6f" font-size="11" font-family="JetBrains Mono">${t}x</text>`;
+  rows.forEach((r,i)=>{const col=r.x_median>=5?'#e76624':r.x_median>=2?'#d28e05':r.x_median>=1.5?'#00a888':'#3a3a3a';
+    s+=`<rect x="${i*bw+1.5}" width="${bw-3}" y="${y(r.x_median)}" height="${H-24-y(r.x_median)}" rx="2" fill="${col}"/>`;});
+  s+=`<text x="0" y="${H-6}" fill="#6f6f6f" font-size="11" font-family="JetBrains Mono">rank 1</text><text x="${W}" y="${H-6}" text-anchor="end" fill="#6f6f6f" font-size="11" font-family="JetBrains Mono">rank ${rows.length}</text></svg>`;
+  cols.insertAdjacentHTML("beforeend",`<div class="card panel"><div class="ph"><b>${names[k]}</b><span>median ${f(c.median_views)} views</span></div><div class="chart">${s}</div>
+  <div class="tiles"><div class="tile"><b>${c.breakout_5x}</b>breakout (5x+)</div><div class="tile"><b>${c.strong_2_5x}</b>strong (2-5x)</div><div class="tile"><b>${c.max_x_median.toFixed(1)}x</b>best video</div></div></div>`);
+}
+</script></body></html>

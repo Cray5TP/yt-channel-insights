@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:34px 36px 28px;position:relative}
+.stat .big{font:700 96px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:10px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin:22px 0 5px}
+.row b{color:var(--text-primary);font-weight:500}
+.bar{height:14px;border-radius:4px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">yt-channel-insights · no API key</div>
+  <h1>Which videos<br>beat their own<br><em>channel median?</em></h1>
+  <p class="sub">One Python file and yt-dlp. Lists a channel's latest videos, ranks them against the median, pulls top comments and transcripts.</p>
+  <div class="chips"><span class="chip">outliers</span><span class="chip">comments</span><span class="chip">transcript</span></div>
+</div>
+<div class="card stat"><span class="badge">MEASURED</span>
+  <div class="eyebrow" id="e"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl" id="lbl"></div>
+  <div class="row"><span id="r1"></span><b id="v1"></b></div><div class="bar" style="background:var(--haiku);width:100%"></div>
+  <div class="row"><span id="r2"></span><b id="v2"></b></div><div class="bar" style="background:var(--opus);" id="b2"></div>
+  <div class="note">Real run, <span id="d"></span>. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/measure.py</span></div>
+</div></div>
+<script>
+const s=D.channels.science,p=D.channels.programming,f=x=>(x/1e6).toFixed(1)+"M";
+e.textContent="2 channels · "+(s.analysed+p.analysed)+" videos · "+(s.seconds+p.seconds).toFixed(1)+" s";
+big.textContent=s.max_x_median.toFixed(1)+"x";
+lbl.textContent="one video vs. its channel's median views";
+r1.textContent="science channel, top video";v1.textContent=f(s.top[0].views);
+r2.textContent="same channel, median video";v2.textContent=f(s.median_views);
+b2.style.width=(100*s.median_views/s.top[0].views)+"%";
+d.textContent=D.date;
+</script></body></html>

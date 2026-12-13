@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:960px;height:540px;padding:34px 44px}
+h2{font:700 28px/1.15 Inter;letter-spacing:-.02em;margin:10px 0 4px}
+.sub{font:400 15px Inter;color:var(--text-secondary)}
+#cc{margin-top:14px;height:330px}
+#st{position:absolute;left:44px;bottom:30px;font:500 15px 'JetBrains Mono';color:var(--text-secondary)}
+#st b{color:var(--text-primary)}
+</style></head><body><div class="frame">
+<div class="eyebrow" id="ey"></div><h2>Latest 30 videos, ranked against the channel median</h2><div class="sub" id="sub"></div>
+<div id="cc"></div><div id="st"></div></div>
+<script>
+const ch=D.channels.science,rows=ch.table_rows,max=Math.max(...rows.map(r=>r.x_median),5.4),W=872,H=330,bw=W/rows.length,y=v=>H-26-(H-40)*v/max;
+const col=x=>x>=5?'#e76624':x>=2?'#d28e05':x>=1.5?'#00a888':'#3a3a3a';
+const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+ey.textContent="python yt_channel_insights.py outliers .../videos --n 30  ·  "+D.date;
+sub.textContent="Science channel, "+ch.analysed+" of "+ch.videos+" videos with a view count, median "+(ch.median_views/1e6).toFixed(1)+"M views.";
+function render(t){
+  const g=ease((t-0.6)/2.4);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+  for(const v of [1,2,5]) s+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v==1?'#9c9c9c':'#2c2c2c'}" stroke-dasharray="${v==1?'5 4':'2 4'}"/><text x="${W-2}" y="${y(v)-4}" text-anchor="end" fill="#6f6f6f" font-size="12" font-family="JetBrains Mono">${v==1?'median (1x)':v+'x'}</text>`;
+  rows.forEach((r,i)=>{const h=(H-26-y(r.x_median))*g;const on=t>3.6||r.x_median<1.5||true;
+    s+=`<rect x="${i*bw+2}" width="${bw-4}" y="${H-26-h}" height="${h}" rx="2" fill="${t>3.2?col(r.x_median):'#4a4a4a'}"/>`;});
+  if(t>3.6){const r=rows[0],a=Math.min(1,(t-3.6)/.5);s+=`<g opacity="${a}"><text x="${bw+10}" y="${y(r.x_median)+12}" fill="#efefef" font-size="15" font-weight="700" font-family="JetBrains Mono">${r.x_median.toFixed(1)}x breakout: ${(r.views/1e6).toFixed(0)}M views</text></g>`;}
+  s+="</svg>";c_.innerHTML=s;
+  const n=Math.min(rows.length,Math.floor(g*rows.length*1.0));
+  st.innerHTML=t<3.2?`reading <b>${n}</b> / ${rows.length} videos...`:`<b>${ch.breakout_5x}</b> breakout · <b>${ch.strong_2_5x}</b> strong · <b>${ch.mild}</b> mild · found in <b>${ch.seconds} s</b>`;
+}
+const c_=document.getElementById("cc");render(0);
+</script></body></html>

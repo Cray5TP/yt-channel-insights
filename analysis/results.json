@@ -1,0 +1,488 @@
+{
+ "date": "2026-12-13",
+ "machine": "Windows-11-10.0.26300-SP0",
+ "n_per_channel": 30,
+ "channels": {
+  "science": {
+   "url": "https://www.youtube.com/@veritasium/videos",
+   "videos": 30,
+   "analysed": 29,
+   "median_views": 9900000,
+   "seconds": 2.1,
+   "breakout_5x": 1,
+   "strong_2_5x": 2,
+   "mild": 2,
+   "max_x_median": 7.2,
+   "top": [
+    {
+     "title": "The Closest Thing We Have to Alien Technology",
+     "views": 71000000,
+     "x_median": 7.2,
+     "verdict": "breakout (5x+)"
+    },
+    {
+     "title": "I finally saw quantum physics with my own eyes... (It's spookier than I expected)",
+     "views": 24000000,
+     "x_median": 2.4,
+     "verdict": "strong (2-5x)"
+    },
+    {
+     "title": "The Insane Real Engineering of the Nazi Enigma Machine",
+     "views": 22000000,
+     "x_median": 2.2,
+     "verdict": "strong (2-5x)"
+    },
+    {
+     "title": "Fiber Optics are so much cooler than I thought",
+     "views": 17000000,
+     "x_median": 1.7,
+     "verdict": "mild (1.5-2x)"
+    },
+    {
+     "title": "The Internet Was Weeks Away From Disaster And No One Knew",
+     "views": 17000000,
+     "x_median": 1.7,
+     "verdict": "mild (1.5-2x)"
+    }
+   ],
+   "table_rows": [
+    {
+     "title": "The Closest Thing We Have to Alien Technology",
+     "views": 71000000,
+     "x_median": 7.2,
+     "verdict": "breakout (5x+)"
+    },
+    {
+     "title": "I finally saw quantum physics with my own eyes... (It's spookier than I expected)",
+     "views": 24000000,
+     "x_median": 2.4,
+     "verdict": "strong (2-5x)"
+    },
+    {
+     "title": "The Insane Real Engineering of the Nazi Enigma Machine",
+     "views": 22000000,
+     "x_median": 2.2,
+     "verdict": "strong (2-5x)"
+    },
+    {
+     "title": "Fiber Optics are so much cooler than I thought",
+     "views": 17000000,
+     "x_median": 1.7,
+     "verdict": "mild (1.5-2x)"
+    },
+    {
+     "title": "The Internet Was Weeks Away From Disaster And No One Knew",
+     "views": 17000000,
+     "x_median": 1.7,
+     "verdict": "mild (1.5-2x)"
+    },
+    {
+     "title": "Are Rogue Waves Real?",
+     "views": 13000000,
+     "x_median": 1.3,
+     "verdict": ""
+    },
+    {
+     "title": "Something is jamming GPS over Europe. Here's what we found",
+     "views": 12000000,
+     "x_median": 1.2,
+     "verdict": ""
+    },
+    {
+     "title": "What happens if you drop 0.125 grams of antimatter?",
+     "views": 12000000,
+     "x_median": 1.2,
+     "verdict": ""
+    },
+    {
+     "title": "Why Cold Drinks Were Deadly Before 1914",
+     "views": 12000000,
+     "x_median": 1.2,
+     "verdict": ""
+    },
+    {
+     "title": "What Happens If You Keep Slowing Down?",
+     "views": 12000000,
+     "x_median": 1.2,
+     "verdict": ""
+    },
+    {
+     "title": "The Crystal That Could Destroy All Medicine",
+     "views": 11000000,
+     "x_median": 1.1,
+     "verdict": ""
+    },
+    {
+     "title": "What does asbestos do to a person?",
+     "views": 11000000,
+     "x_median": 1.1,
+     "verdict": ""
+    },
+    {
+     "title": "Do we know how magnets work yet?",
+     "views": 11000000,
+     "x_median": 1.1,
+     "verdict": ""
+    },
+    {
+     "title": "Is spider web really stronger than steel?",
+     "views": 10000000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "We Made A Giant Zipper To Explain How It Works",
+     "views": 9900000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "How easy is it to steal $10,000 from a locked phone?",
+     "views": 9800000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "This Paradox Splits Smart People 50/50",
+     "views": 9700000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "Relativity is so much weirder than we thought...",
+     "views": 8900000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "Stealth is so much weirder than I thought...",
+     "views": 8500000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "The Scariest Chart in Electrical Engineering",
+     "views": 7100000,
+     "x_median": 0.7,
+     "verdict": ""
+    },
+    {
+     "title": "Why does every mammal get 1 billion heartbeats in their life?",
+     "views": 7000000,
+     "x_median": 0.7,
+     "verdict": ""
+    },
+    {
+     "title": "We're 99.9% sure this pattern is true, but no one can prove it",
+     "views": 6900000,
+     "x_median": 0.7,
+     "verdict": ""
+    },
+    {
+     "title": "The Secret Spy Tech Inside Every Credit Card",
+     "views": 6200000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "Randomness is a lie. Let me explain",
+     "views": 6100000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "The Future of Veritasium",
+     "views": 5100000,
+     "x_median": 0.5,
+     "verdict": ""
+    },
+    {
+     "title": "The CIA's new tech doesn't make sense",
+     "views": 3400000,
+     "x_median": 0.3,
+     "verdict": ""
+    },
+    {
+     "title": "This is what a total solar eclipse looks like from space",
+     "views": 2800000,
+     "x_median": 0.3,
+     "verdict": ""
+    },
+    {
+     "title": "We've Been Using The Wrong Science In Court For 50 years",
+     "views": 2700000,
+     "x_median": 0.3,
+     "verdict": ""
+    },
+    {
+     "title": "We're trying something new...",
+     "views": 1400000,
+     "x_median": 0.1,
+     "verdict": ""
+    }
+   ],
+   "comments": {
+    "video": "The Closest Thing We Have to Alien Technology",
+    "downloaded": 100,
+    "seconds": 6.6,
+    "top_comment_likes": 76000,
+    "median_comment_likes": 1000
+   }
+  },
+  "programming": {
+   "url": "https://www.youtube.com/@Fireship/videos",
+   "videos": 30,
+   "analysed": 30,
+   "median_views": 1900000,
+   "seconds": 2.1,
+   "breakout_5x": 0,
+   "strong_2_5x": 1,
+   "mild": 1,
+   "max_x_median": 3.5,
+   "top": [
+    {
+     "title": "Every app on Earth is now open source... whether it likes it or not",
+     "views": 6700000,
+     "x_median": 3.5,
+     "verdict": "strong (2-5x)"
+    },
+    {
+     "title": "PewDiePie is setting AI free... and OpenAI is furious",
+     "views": 3100000,
+     "x_median": 1.6,
+     "verdict": "mild (1.5-2x)"
+    },
+    {
+     "title": "The wild world of tech in 2027...",
+     "views": 2800000,
+     "x_median": 1.5,
+     "verdict": ""
+    },
+    {
+     "title": "17 million lines of AI slop just cracked a 167-year-old math problem...",
+     "views": 2700000,
+     "x_median": 1.4,
+     "verdict": ""
+    },
+    {
+     "title": "Did the AI bubble just pop?",
+     "views": 2700000,
+     "x_median": 1.4,
+     "verdict": ""
+    }
+   ],
+   "table_rows": [
+    {
+     "title": "Every app on Earth is now open source... whether it likes it or not",
+     "views": 6700000,
+     "x_median": 3.5,
+     "verdict": "strong (2-5x)"
+    },
+    {
+     "title": "PewDiePie is setting AI free... and OpenAI is furious",
+     "views": 3100000,
+     "x_median": 1.6,
+     "verdict": "mild (1.5-2x)"
+    },
+    {
+     "title": "The wild world of tech in 2027...",
+     "views": 2800000,
+     "x_median": 1.5,
+     "verdict": ""
+    },
+    {
+     "title": "17 million lines of AI slop just cracked a 167-year-old math problem...",
+     "views": 2700000,
+     "x_median": 1.4,
+     "verdict": ""
+    },
+    {
+     "title": "Did the AI bubble just pop?",
+     "views": 2700000,
+     "x_median": 1.4,
+     "verdict": ""
+    },
+    {
+     "title": "China just dropped a new frontier model... and nobody can explain how",
+     "views": 2500000,
+     "x_median": 1.3,
+     "verdict": ""
+    },
+    {
+     "title": "Why Microsoft couldn��t fix its own servers for 36 hours...",
+     "views": 2400000,
+     "x_median": 1.3,
+     "verdict": ""
+    },
+    {
+     "title": "Jensen Huang just pulled out of Nvidia...",
+     "views": 2400000,
+     "x_median": 1.3,
+     "verdict": ""
+    },
+    {
+     "title": "DHH has gone completely off the rails...",
+     "views": 2400000,
+     "x_median": 1.3,
+     "verdict": ""
+    },
+    {
+     "title": "The one thing holding theoretical CS together just broke... kinda",
+     "views": 2100000,
+     "x_median": 1.1,
+     "verdict": ""
+    },
+    {
+     "title": "The worst week in cybersecurity history... so far",
+     "views": 2100000,
+     "x_median": 1.1,
+     "verdict": ""
+    },
+    {
+     "title": "Did Google just dethrone OpenAI and Anthropic?",
+     "views": 2000000,
+     "x_median": 1.1,
+     "verdict": ""
+    },
+    {
+     "title": "Did AI just crack the 49 year old math that secures the internet?",
+     "views": 1900000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "Opus just lost to the last company you'd expect...",
+     "views": 1900000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "OpenAI spent $1.2 million hacking Linux... and it was a bargain",
+     "views": 1900000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "The last real programmers are dying out...",
+     "views": 1900000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "The one OpenAI announcement that can actually make you money...",
+     "views": 1900000,
+     "x_median": 1.0,
+     "verdict": ""
+    },
+    {
+     "title": "The most vulnerable week in internet history...",
+     "views": 1800000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "OpenAI��s lead engineer was secretly a spy...",
+     "views": 1800000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "The biggest launch in gaming history has one major flaw...",
+     "views": 1700000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "Did Anthropic just save its $1 trillion IPO?",
+     "views": 1700000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "A $6.3 billion open-weight model just got embarrassed by the French...",
+     "views": 1700000,
+     "x_median": 0.9,
+     "verdict": ""
+    },
+    {
+     "title": "I tried Amazon's new open-weight model... can it beat China?",
+     "views": 1400000,
+     "x_median": 0.7,
+     "verdict": ""
+    },
+    {
+     "title": "The company that guards your secrets just lost its own...",
+     "views": 1300000,
+     "x_median": 0.7,
+     "verdict": ""
+    },
+    {
+     "title": "Anthropic's mathematician is hiding his work from OpenAI...",
+     "views": 1200000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "If you��ve deployed anything since 2015, I have bad news...",
+     "views": 1200000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "The runtime wars are over... and Node won",
+     "views": 1200000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "PHP's biggest defender just rebuilt his life's work in Rust...",
+     "views": 1100000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "The only software that didn��t break this week...",
+     "views": 1100000,
+     "x_median": 0.6,
+     "verdict": ""
+    },
+    {
+     "title": "Did a 50 year old military secret just solve agent prompt injection?",
+     "views": 934000,
+     "x_median": 0.5,
+     "verdict": ""
+    }
+   ],
+   "comments": {
+    "video": "Every app on Earth is now open source... whether it likes it or not",
+    "downloaded": 100,
+    "seconds": 6.5,
+    "top_comment_likes": 19000,
+    "median_comment_likes": 138
+   }
+  }
+ },
+ "commands": [
+  {
+   "args": "outliers https://www.youtube.com/@veritasium/videos --n 30",
+   "seconds": 2.1,
+   "exit": 0
+  },
+  {
+   "args": "outliers https://www.youtube.com/@Fireship/videos --n 30",
+   "seconds": 2.1,
+   "exit": 0
+  },
+  {
+   "args": "comments https://www.youtube.com/watch?v=MiUHjLxm3V0 --max 100",
+   "seconds": 6.6,
+   "exit": 0
+  },
+  {
+   "args": "comments https://www.youtube.com/watch?v=wajoP_5Cpw8 --max 100",
+   "seconds": 6.5,
+   "exit": 0
+  }
+ ],
+ "total_seconds": 17.3
+}
