@@ -1,0 +1,14 @@
+[project]
+name = "yt-channel-insights"
+version = "0.1.0"
+description = "Free yt-dlp based channel research: outlier videos, top comments, transcripts"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["yt-dlp"]
+
+[project.scripts]
+yt-channel-insights = "yt_channel_insights:main"
+
+[tool.setuptools]
+py-modules = ["yt_channel_insights"]
