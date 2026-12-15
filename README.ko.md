@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="최근 영상 30개의 막대가 자라고 하나만 중앙값의 7.2배로 튀어나와요" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 가상의 40개 영상 채널에서 yt-dlp가 주는 원본 목록, 오른쪽은 같은 목록에 `outliers` 명령을 돌린 실제 출력이에요(yt-dlp 호출만 목록으로 대체, 네트워크 없음). `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 만들었나요
 
 어떤 분야로 콘텐츠를 만들기 전에 궁금한 건 세 가지예요. 이 채널에서 자기 평균을 넘긴 영상이 뭔지, 그 영상 아래 시청자는 뭐라고 하는지, 영상에서 정확히 무슨 말을 하는지요. 유료 조사 API는 돈을 받고 답해 주지만, yt-dlp로는 공개 페이지에서 무료로 알 수 있어요. 이 도구는 세 단계를 묶어서 사람이 읽거나 LLM에 넘기기 좋은 Markdown으로 써 줘요.

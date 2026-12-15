@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Bars grow for the latest 30 videos; one stands out at 7.2x the median" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a raw yt-dlp listing for a synthetic 40-video channel. Right: the real `outliers` command output on that listing (only the yt-dlp call is replaced by the listing, no network). Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Before making content in a niche, three questions matter: which videos on this channel beat its own baseline, what do viewers say about them, and what exactly is said in them. Paid research APIs answer this for money; yt-dlp can answer it for free on public pages. This tool wraps the three steps and writes Markdown you can read or hand to an LLM.
