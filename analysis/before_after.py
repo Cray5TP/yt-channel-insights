@@ -3,14 +3,20 @@
     python analysis/before_after.py
 """
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
+KO = "--ko" in sys.argv   # python analysis/before_after.py --ko -> before-after.ko.png only (Korean captions; the tool output stays as it prints)
+T = lambda en, ko: ko if KO else en
+KO_FONT = "C:/Windows/Fonts/malgun.ttf"   # any Korean TTF; override with env KO_FONT
 BG, PANEL, FG, DIM = (22, 24, 29), (13, 17, 23), (201, 209, 217), (125, 133, 144)
 RED, GREEN, AMBER = (255, 123, 114), (126, 231, 135), (240, 190, 90)
 W, M, PW = 1600, 20, 770  # image width, margin, panel width
 
 
 def font(size, mono=True, extra=None):
+    if KO and not mono and not extra:
+        extra = [os.environ.get("KO_FONT", KO_FONT)]
     names = extra or (["consola.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "Menlo.ttc"] if mono
              else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Helvetica.ttc"])
     for n in names:
@@ -82,7 +88,7 @@ def compose(before, after, cap_b, cap_a, out):
     H = M + 44 + ph + 14 + 24 * max(len(c) for c in caps) + M
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    for i, (p, label, col, cap) in enumerate(zip(panels, ("Before", "After"), (RED, GREEN), caps)):
+    for i, (p, label, col, cap) in enumerate(zip(panels, ("이전", "이후") if KO else ("Before", "After"), (RED, GREEN), caps)):
         x = M + i * (PW + M)
         d.text((x, M), label, font=lf, fill=col)
         img.paste(p, (x, M + 44))
@@ -117,7 +123,7 @@ with contextlib.redirect_stdout(buf):
 md = buf.getvalue().splitlines()
 
 before = [("$ yt-dlp --flat-playlist --print '%(id)s\\t%(view_count)s\\t%(title)s' <channel>", DIM)] + \
-         [(l.replace("\t", "  "), FG) for l in tsv.splitlines()[:26]] + [("... 14 more lines. Which one is the outlier?", AMBER)]
+         [(l.replace("\t", "  "), FG) for l in tsv.splitlines()[:26]] + [(T("... 14 more lines. Which one is the outlier?", "... 14줄 더 있어요. 어느 것이 이상치일까요?"), AMBER)]
 after = [("$ python yt_channel_insights.py outliers <channel>", DIM)]
 for l in md[:2]:
     after.append((l, FG))
@@ -127,9 +133,11 @@ for l in md[5:13]:
     rank, title, views_, lift, verdict = cells
     title = title[1:title.index("](")]
     after.append((f"{rank:>2}  {title[:38]:38}{views_:>9} {lift:>5}x  {verdict}", GREEN if verdict else FG))
-after += [("", FG), ("Ranked against the channel's own median. The 912,000-view video", AMBER), ("is the only breakout.", AMBER)]
+after += [("", FG), (T("Ranked against the channel's own median. The 912,000-view video", "채널 자신의 중앙값과 견줘 순위를 매겼어요. 조회수 912,000인 영상이"), AMBER), (T("is the only breakout.", "유일한 대박이에요."), AMBER)]
 h = 34 + 28 * 21
 compose(term([(t[:96], c) for t, c in before], 13, "raw listing", min_h=h), term(after, 13, "yt_channel_insights.py", min_h=h),
-        "Synthetic channel (40 made-up videos): the raw yt-dlp listing, unsorted, no baseline. No network, no real channel.",
-        "Real output of yt_channel_insights.py outliers on that same listing: median-relative ranking and a verdict. Only the yt-dlp call is replaced by the listing.",
-        str(ROOT / "assets" / "before-after.png"))
+        T("Synthetic channel (40 made-up videos): the raw yt-dlp listing, unsorted, no baseline. No network, no real channel.",
+          "가짜 채널(지어낸 영상 40편)의 yt-dlp 목록 원본이에요. 정렬도 기준선도 없어요. 네트워크도 실제 채널도 쓰지 않았어요."),
+        T("Real output of yt_channel_insights.py outliers on that same listing: median-relative ranking and a verdict. Only the yt-dlp call is replaced by the listing.",
+          "같은 목록에 yt_channel_insights.py outliers를 돌린 실제 출력이에요. 중앙값 기준 순위와 판정이 나와요. yt-dlp 호출만 목록으로 바꿨어요."),
+        str(ROOT / "assets" / ("before-after.ko.png" if KO else "before-after.png")))

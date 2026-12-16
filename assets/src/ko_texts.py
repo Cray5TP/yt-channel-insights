@@ -1,0 +1,36 @@
+"""Korean strings for the --ko render. Keys = page names; each pair must match the English source exactly."""
+PAIRS = {
+ "hero": [
+  ("Which videos<br>beat their own<br><em>channel median?</em>", "채널 중앙값을<br>넘은 영상은<br><em>어느 것일까요?</em>"),
+  ("One Python file and yt-dlp. Lists a channel's latest videos, ranks them against the median, pulls top comments and transcripts.",
+   "파이썬 파일 하나와 yt-dlp가 전부예요. 채널의 최신 영상을 나열하고, 중앙값과 견줘 순위를 매기고, 인기 댓글과 자막을 가져와요."),
+  ('<span class="chip">outliers</span><span class="chip">comments</span><span class="chip">transcript</span>', '<span class="chip">이상치 영상</span><span class="chip">댓글</span><span class="chip">자막</span>'),
+  ("yt-channel-insights · no API key", "yt-channel-insights · API 키 필요 없음"),
+  ("MEASURED", "실측"),
+  ('"2 channels · "+(s.analysed+p.analysed)+" videos · "+(s.seconds+p.seconds).toFixed(1)+" s"', '"채널 2개 · 영상 "+(s.analysed+p.analysed)+"편 · "+(s.seconds+p.seconds).toFixed(1)+"초"'),
+  ('"one video vs. its channel\'s median views"', '"영상 한 편 vs. 그 채널의 중앙값 조회수"'),
+  ('"science channel, top video"', '"과학 채널, 최고 영상"'),
+  ('"same channel, median video"', '"같은 채널, 중앙값 영상"'),
+  ("Real run, <span", "실제로 돌린 결과예요, <span"),
+  ("</span>. Reproduce:", "</span>. 다시 재려면:"),
+ ],
+ "results": [
+  ("MEASURED · 2 public channels · latest 30 videos each · no API key", "실측 · 공개 채널 2개 · 채널마다 최신 영상 30편 · API 키 없음"),
+  ("Each bar is a video, as a multiple of its channel's median", "막대 하나가 영상 한 편이고, 채널 중앙값의 몇 배인지 보여 줘요"),
+  ("Sorted high to low. The dashed line is the median (1x); verdict thresholds are 1.5x, 2x and 5x.", "높은 순으로 정렬했어요. 점선은 중앙값(1x)이고, 판정 기준은 1.5배, 2배, 5배예요."),
+  ("</i>breakout 5x+</span>", "</i>대박 5배 이상</span>"), ("</i>strong 2-5x</span>", "</i>강함 2~5배</span>"), ("</i>mild 1.5-2x</span>", "</i>약간 1.5~2배</span>"), ("</i>below 1.5x</span>", "</i>1.5배 미만</span>"),
+  ('{science:"science channel",programming:"programming-education channel"}', '{science:"과학 채널",programming:"프로그래밍 교육 채널"}'),
+  (">rank 1</text>", ">1위</text>"), ('>rank ${rows.length}</text>', '>${rows.length}위</text>'),
+  ("<span>median ${f(c.median_views)} views</span>", "<span>중앙값 ${f(c.median_views)} 조회</span>"),
+  ("breakout (5x+)</div>", "대박 (5배+)</div>"), ("strong (2-5x)</div>", "강함 (2~5배)</div>"), ("best video</div>", "최고 영상</div>"),
+ ],
+ "flow": [
+  ("Latest 30 videos, ranked against the channel median", "최신 영상 30편을 채널 중앙값과 견줘 순위를 매겨요"),
+  ('"Science channel, "+ch.analysed+" of "+ch.videos+" videos with a view count, median "+(ch.median_views/1e6).toFixed(1)+"M views."',
+   '"과학 채널, 영상 "+ch.videos+"편 중 조회수가 있는 "+ch.analysed+"편, 중앙값 "+(ch.median_views/1e6).toFixed(1)+"M 조회."'),
+  ("'median (1x)'", "'중앙값 (1x)'"),
+  ("${r.x_median.toFixed(1)}x breakout: ${(r.views/1e6).toFixed(0)}M views", "${r.x_median.toFixed(1)}x 대박: ${(r.views/1e6).toFixed(0)}M 조회"),
+  ("`reading <b>${n}</b> / ${rows.length} videos...`", "`영상 <b>${n}</b> / ${rows.length}편 읽는 중...`"),
+  ("</b> breakout · <b>${ch.strong_2_5x}</b> strong · <b>${ch.mild}</b> mild · found in <b>${ch.seconds} s</b>", "</b> 대박 · <b>${ch.strong_2_5x}</b> 강함 · <b>${ch.mild}</b> 약간 · 걸린 시간 <b>${ch.seconds}초</b>"),
+ ],
+}

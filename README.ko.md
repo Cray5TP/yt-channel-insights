@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="채널 중앙값을 넘긴 영상 찾기. 과학 채널 최고 영상은 중앙값의 7.2배, 2초, API 키 없음." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="채널 중앙값을 넘긴 영상 찾기. 과학 채널 최고 영상은 중앙값의 7.2배, 2초, API 키 없음." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="두 채널의 영상을 채널 중앙값 대비 배수로 표시" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="두 채널의 영상을 채널 중앙값 대비 배수로 표시" width="100%"></p>
 
-<p align="center"><img src="assets/flow.gif" alt="최근 영상 30개의 막대가 자라고 하나만 중앙값의 7.2배로 튀어나와요" width="88%"></p>
+<p align="center"><img src="assets/flow.ko.gif" alt="최근 영상 30개의 막대가 자라고 하나만 중앙값의 7.2배로 튀어나와요" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="적용 전과 후 비교" width="100%"></p>
 
 왼쪽은 가상의 40개 영상 채널에서 yt-dlp가 주는 원본 목록, 오른쪽은 같은 목록에 `outliers` 명령을 돌린 실제 출력이에요(yt-dlp 호출만 목록으로 대체, 네트워크 없음). `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -72,7 +72,7 @@ Python 3.9 이상이에요. yt-dlp를 `python -m yt_dlp`로 부르니 PATH 설�
 - **조회수는 반올림돼서 와요.** flat playlist는 유효숫자 두 자리쯤(71,000,000 / 6,700,000)만 줘서, 기준선 근처 배수는 정확한 조회수에 따라 뒤바뀔 수 있어요.
 
 <table><tr>
-<td width="50%"><img src="assets/results.png" alt="그림 1"><br><sub><b>그림 1</b> 영상 59개를 채널 중앙값 대비 배수로 표시. 5배를 넘은 막대는 하나예요.</sub></td>
+<td width="50%"><img src="assets/results.ko.png" alt="그림 1"><br><sub><b>그림 1</b> 영상 59개를 채널 중앙값 대비 배수로 표시. 5배를 넘은 막대는 하나예요.</sub></td>
 <td width="50%"><img src="assets/terminal.gif" alt="그림 2"><br><sub><b>그림 2</b> <code>time</code>까지 붙여 실제로 돌린 명령: 영상 30개 2.1초, 댓글 100개는 104줄 파일로 저장.</sub></td>
 </tr></table>
 
