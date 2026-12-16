@@ -23,6 +23,10 @@
 
 <p align="center"><img src="assets/results.png" alt="Each video as a multiple of its channel's median, two channels" width="100%"></p>
 
+## 🌱 New here?
+
+If you want to make videos in a niche, it helps to know which videos on a channel did unusually well, what viewers said about them, and what was said inside them. Paid tools answer this for money; this one does it for free from public YouTube pages and writes the answer as a simple text report. It is for creators and researchers who study channels. The headline "7.2x" compares one video with the channel's own typical video. The "median" is the middle video if you line them all up by views. So 7.2x means that video got 7.2 times the views of a normal video on that channel, like a restaurant dish ordered seven times more than the usual dish. No account or paid key is needed.
+
 <p align="center"><img src="assets/flow.gif" alt="Bars grow for the latest 30 videos; one stands out at 7.2x the median" width="88%"></p>
 
 ## Before → After
@@ -71,6 +75,14 @@ Real run on 2026-12-13 (Windows 11, yt-dlp 2026.11.23, home connection). Two pub
 - **Comments cost more than the ranking.** 100 comments take about three times as long as listing 30 videos (6.5 s vs 2.1 s).
 - **View counts come rounded.** Flat playlists return roughly two significant digits (71,000,000; 6,700,000), so multiples near a threshold can flip with the exact count.
 
+**How to read these numbers**
+
+- **Multiple of the median (for example 7.2x).** Views divided by the channel's median views. 1x is a normal video; under 1x is below usual. 1.5-2x is mild, 2-5x strong, 5x or more a breakout, meaning a rare hit worth studying.
+- **Why compare with the median.** Every channel is judged against itself, so a small channel's hit is not hidden by a huge channel's numbers.
+- **Seconds.** 2.1 s to rank 30 videos is fast; 6.5 s for 100 comments is slower because each comment must be fetched.
+- **Counts like 1 of 59.** A breakout is rare. Do not expect one on every channel; the programming channel here had none.
+- **Rounded views.** The view counts are rounded, so a video sitting right at a boundary (for example 4.9x versus 5.1x) can land on either side.
+
 <table><tr>
 <td width="50%"><img src="assets/results.png" alt="Fig. 1"><br><sub><b>Fig. 1</b> All 59 videos as a multiple of their channel's median. One bar clears 5x.</sub></td>
 <td width="50%"><img src="assets/terminal.gif" alt="Fig. 2"><br><sub><b>Fig. 2</b> The commands as run, with <code>time</code>: 2.1 s for 30 videos, 100 comments saved to a 104-line file.</sub></td>
@@ -110,6 +122,28 @@ Without `--out`, the result is printed to stdout.
 - Tests mock yt-dlp; they do not hit the network.
 - The measurements above are one run on one day: 2 channels, 30 videos each, 2 videos' comments. They show what the tool outputs, not how typical channels behave.
 - A video without a view count in the flat list (1 of 59 here) is skipped, not counted as zero.
+
+## 📖 Words used here
+
+- **CLI.** A program you run by typing a command in a terminal window.
+- **yt-dlp.** A free program that reads public information from YouTube and similar sites.
+- **API key.** A password-like code that paid or limited services require. This tool needs none.
+- **Median.** The middle value when you sort all values; it ignores a few extreme ones.
+- **Breakout / strong / mild.** Labels for how far above the median a video is: 5x or more, 2-5x, and 1.5-2x.
+- **Baseline.** The normal level you compare things against.
+- **Outlier.** A video that stands far apart from the usual ones.
+- **Flat playlist.** A quick listing of a channel's videos with basic facts such as view counts, without opening each video.
+- **Transcript / subtitles / auto-captions.** The spoken words as text; subtitles written by a person, or captions YouTube makes automatically.
+- **`[mm:ss]`.** A time stamp in minutes and seconds.
+- **Shorts.** YouTube's short vertical videos.
+- **Markdown.** A simple text format for notes that is easy to read as plain text.
+- **LLM.** A large AI language model, the kind of assistant that can read and summarise text.
+- **stdout.** The place where a command prints its answer on screen.
+- **Scraping.** Reading information from web pages automatically.
+- **Rate limit.** A cap on how often you may ask a website for data.
+- **Mock / network.** In tests, a fake stand-in for yt-dlp so no real internet call is made.
+- **Sample size / confidence.** How many videos were looked at, and how much to trust the result; fewer than 10 videos means low confidence.
+- **MIT license.** You may use and change the code for free.
 
 ## 🧪 Tests
 
